@@ -8,15 +8,15 @@ public class ApiTest {
     @Test
     void getProductTest(){
 
-//       var response= given()
-//        .when()
-//                .get("https://fakestoreapi.com/products/1")
-//        .then()
-//                .statusCode(200)
-//               .body("id",equalTo(1))
-//               .extract()
-//               .response();
-//       System.out.print(response.asPrettyString());
+       var response= given()
+        .when()
+                .get("https://fakestoreapi.com/products/1")
+        .then()
+                .statusCode(200)
+               .body("id",equalTo(1))
+               .extract()
+               .response();
+       System.out.print(response.asPrettyString());
 
         //with pathParam
 //   var response=given()
@@ -33,25 +33,78 @@ public class ApiTest {
 //           System.out.println(response.asPrettyString());
 
         //with query param
+//        var response=given()
+//                .queryParam("limit",5)
+//                .when()
+//                .get("https://fakestoreapi.com/products")
+//                .then()
+//                .statusCode(200)
+//                .body("id",notNullValue())
+//                .body("size()",equalTo(5))
+//                .extract()
+//                .response();
+//      System.out.println(response.asPrettyString());
+
+   }
+    // post request
+//    @Test
+//    void createProductTest(){
+//        String reqBody= """
+//            {
+//
+//                 "title": "Gaming Laptop",
+//                  "price": 999.99,
+//                  "description": "A gaming laptop",
+//                  "image": "https://example.com/image.png",
+//                  "category": "electronics"
+//              }
+//              """;
+//        var response=given()
+//                .contentType("application/json")
+//                .body(reqBody)
+//                .when()
+//                .post("https://fakestoreapi.com/products")
+//                .then()
+//                .statusCode(201)
+//                .body("title",equalTo("Gaming Laptop"))
+//                .body("price",equalTo(999.99f))
+//                .body("description",equalTo("A gaming laptop"))
+//                .extract()
+//                .response();
+//        System.out.println(response.asPrettyString());
+//
+//
+//
+//    }
+    //put request
+     @Test
+    void updateProductTest(){
+        String reqBody= """
+                {
+                "title":"Updated Laptop",
+                "price": 1500.09,
+                "description":"Updated description",
+                "image": "https://example.com/image.png",
+                "category": "electronics"
+                }
+                """;
         var response=given()
-                .queryParam("limit",5)
+                .contentType("application/json")
+                .body(reqBody)
                 .when()
-                .get("https://fakestoreapi.com/products")
+                .put("https://fakestoreapi.com/products/1")
                 .then()
                 .statusCode(200)
-                .body("id",notNullValue())
-                .body("size()",equalTo(5))
+                .body("title",equalTo("Updated Laptop"))
+                .body("price",equalTo(1500.09f))
+                .body("description",equalTo("Updated description"))
                 .extract()
                 .response();
-      System.out.println(response.asPrettyString());
+        System.out.println(response.asPrettyString());
 
 
 
+     }
 
-
-
-
-
-    }
 
 }
